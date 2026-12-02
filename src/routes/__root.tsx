@@ -9,6 +9,10 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { StoreProvider, Toasts, useStore } from "@/store/store";
+import { AnnouncementBar, Header } from "@/components/Header";
+import { FloatingSocial, Footer } from "@/components/Footer";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -81,11 +85,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "MANMO GRUHA UTPADAN – Traditional Pickles & Ayurvedic Powders" },
+      { name: "description", content: "Traditional Maharashtrian lonche and Ayurvedic avshadhi powders from Gadchiroli, Maharashtra." },
+      { name: "author", content: "MANMO GRUHA UTPADAN" },
+      { property: "og:title", content: "MANMO GRUHA UTPADAN" },
+      { property: "og:description", content: "Traditional Maharashtrian lonche and Ayurvedic avshadhi powders from Gadchiroli, Maharashtra." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -95,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -123,8 +127,42 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <StoreProvider>
+        <SiteFrame>
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </SiteFrame>
+        <Toasts />
+      </StoreProvider>
     </QueryClientProvider>
+  );
+}
+
+function SiteFrame({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { db, hydrated } = useStore();
+  const { favicon, seoTitle } = db.settings;
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const link = document.querySelector<HTMLLinkElement>("link[rel='icon']");
+    if (link && favicon) link.href = favicon;
+  }, [favicon, hydrated]);
+  useEffect(() => {
+    if (hydrated && pathname === "/" && seoTitle) document.title = seoTitle;
+  }, [pathname, seoTitle, hydrated]);
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [pathname]);
+
+  if (pathname.startsWith("/admin")) return <>{children}</>;
+  return (
+    <div className="flex min-h-screen flex-col">
+      <AnnouncementBar />
+      <Header />
+      <main key={pathname} className="animate-fade-up flex-1">{children}</main>
+      <Footer />
+      <FloatingSocial />
+    </div>
   );
 }
