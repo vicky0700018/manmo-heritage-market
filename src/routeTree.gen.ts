@@ -13,11 +13,16 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AyurvedicProductsRouteImport } from './routes/ayurvedic-products'
 import { Route as CartRouteImport } from './routes/cart'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as OurStoryRouteImport } from './routes/our-story'
 import { Route as PicklesRouteImport } from './routes/pickles'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as WishlistRouteImport } from './routes/wishlist'
+import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as OrderConfirmationIdRouteImport } from './routes/order-confirmation.$id'
+import { Route as PolicySlugRouteImport } from './routes/policy.$slug'
 import { Route as ProductIdRouteImport } from './routes/product.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -38,6 +43,11 @@ const AyurvedicProductsRoute = AyurvedicProductsRouteImport.update({
 const CartRoute = CartRouteImport.update({
   id: '/cart',
   path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -65,6 +75,26 @@ const WishlistRoute = WishlistRouteImport.update({
   path: '/wishlist',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminDashboardRoute = AdminDashboardRouteImport.update({
+  id: '/admin/dashboard',
+  path: '/admin/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderConfirmationIdRoute = OrderConfirmationIdRouteImport.update({
+  id: '/order-confirmation/$id',
+  path: '/order-confirmation/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolicySlugRoute = PolicySlugRouteImport.update({
+  id: '/policy/$slug',
+  path: '/policy/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductIdRoute = ProductIdRouteImport.update({
   id: '/product/$id',
   path: '/product/$id',
@@ -76,11 +106,16 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/ayurvedic-products': typeof AyurvedicProductsRoute
   '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/our-story': typeof OurStoryRoute
   '/pickles': typeof PicklesRoute
   '/shop': typeof ShopRoute
   '/wishlist': typeof WishlistRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/order-confirmation/$id': typeof OrderConfirmationIdRoute
+  '/policy/$slug': typeof PolicySlugRoute
   '/product/$id': typeof ProductIdRoute
 }
 export interface FileRoutesByTo {
@@ -88,11 +123,16 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/ayurvedic-products': typeof AyurvedicProductsRoute
   '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/our-story': typeof OurStoryRoute
   '/pickles': typeof PicklesRoute
   '/shop': typeof ShopRoute
   '/wishlist': typeof WishlistRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/order-confirmation/$id': typeof OrderConfirmationIdRoute
+  '/policy/$slug': typeof PolicySlugRoute
   '/product/$id': typeof ProductIdRoute
 }
 export interface FileRoutesById {
@@ -101,11 +141,16 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/ayurvedic-products': typeof AyurvedicProductsRoute
   '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/our-story': typeof OurStoryRoute
   '/pickles': typeof PicklesRoute
   '/shop': typeof ShopRoute
   '/wishlist': typeof WishlistRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/order-confirmation/$id': typeof OrderConfirmationIdRoute
+  '/policy/$slug': typeof PolicySlugRoute
   '/product/$id': typeof ProductIdRoute
 }
 export interface FileRouteTypes {
@@ -115,11 +160,16 @@ export interface FileRouteTypes {
     | '/about'
     | '/ayurvedic-products'
     | '/cart'
+    | '/checkout'
     | '/contact'
     | '/our-story'
     | '/pickles'
     | '/shop'
     | '/wishlist'
+    | '/admin/dashboard'
+    | '/admin/login'
+    | '/order-confirmation/$id'
+    | '/policy/$slug'
     | '/product/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -127,11 +177,16 @@ export interface FileRouteTypes {
     | '/about'
     | '/ayurvedic-products'
     | '/cart'
+    | '/checkout'
     | '/contact'
     | '/our-story'
     | '/pickles'
     | '/shop'
     | '/wishlist'
+    | '/admin/dashboard'
+    | '/admin/login'
+    | '/order-confirmation/$id'
+    | '/policy/$slug'
     | '/product/$id'
   id:
     | '__root__'
@@ -139,11 +194,16 @@ export interface FileRouteTypes {
     | '/about'
     | '/ayurvedic-products'
     | '/cart'
+    | '/checkout'
     | '/contact'
     | '/our-story'
     | '/pickles'
     | '/shop'
     | '/wishlist'
+    | '/admin/dashboard'
+    | '/admin/login'
+    | '/order-confirmation/$id'
+    | '/policy/$slug'
     | '/product/$id'
   fileRoutesById: FileRoutesById
 }
@@ -152,11 +212,16 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AyurvedicProductsRoute: typeof AyurvedicProductsRoute
   CartRoute: typeof CartRoute
+  CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   OurStoryRoute: typeof OurStoryRoute
   PicklesRoute: typeof PicklesRoute
   ShopRoute: typeof ShopRoute
   WishlistRoute: typeof WishlistRoute
+  AdminDashboardRoute: typeof AdminDashboardRoute
+  AdminLoginRoute: typeof AdminLoginRoute
+  OrderConfirmationIdRoute: typeof OrderConfirmationIdRoute
+  PolicySlugRoute: typeof PolicySlugRoute
   ProductIdRoute: typeof ProductIdRoute
 }
 
@@ -188,6 +253,13 @@ declare module '@tanstack/react-router' {
       path: '/cart'
       fullPath: '/cart'
       preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -225,6 +297,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WishlistRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/dashboard': {
+      id: '/admin/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order-confirmation/$id': {
+      id: '/order-confirmation/$id'
+      path: '/order-confirmation/$id'
+      fullPath: '/order-confirmation/$id'
+      preLoaderRoute: typeof OrderConfirmationIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/policy/$slug': {
+      id: '/policy/$slug'
+      path: '/policy/$slug'
+      fullPath: '/policy/$slug'
+      preLoaderRoute: typeof PolicySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product/$id': {
       id: '/product/$id'
       path: '/product/$id'
@@ -240,11 +340,16 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AyurvedicProductsRoute: AyurvedicProductsRoute,
   CartRoute: CartRoute,
+  CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   OurStoryRoute: OurStoryRoute,
   PicklesRoute: PicklesRoute,
   ShopRoute: ShopRoute,
   WishlistRoute: WishlistRoute,
+  AdminDashboardRoute: AdminDashboardRoute,
+  AdminLoginRoute: AdminLoginRoute,
+  OrderConfirmationIdRoute: OrderConfirmationIdRoute,
+  PolicySlugRoute: PolicySlugRoute,
   ProductIdRoute: ProductIdRoute,
 }
 export const routeTree = rootRouteImport
